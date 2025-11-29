@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITEM</title>
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: Unbounded, sans-serif;
+            background-image: url('https://cdn.glitch.global/0ed7871a-7d18-4709-b771-4452f21cb328/1020x720%20BLOOD%20BG.png?v=1728437147617');
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+        .description {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border: 5px solid #a60606ff;
+            color: white;
+            max-width: 350px;
+            text-align: center;
+            position: absolute;
+            left: 250px;
+        }
+        .order-button {
+            background-color: #a60606ff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
+        .order-button:hover {
+            background-color: #CC0000;
+        }
+        /* New container for 3D model */
+        .model-container {
+            position: absolute;
+            top: 50%;
+            left: 60%;
+            transform: translate(-50%, -50%);
+            width: 960px; /* Adjust width as needed */
+            height: 960px; /* Adjust height as needed */
+            cursor: move;
+        }
+        model-viewer {
+            width: 100%;
+            height: 100%;
+            background-color: transparent;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="description">
+            <h2>ARMY OF DARK CHOCOLATE | 12oz</h2>
+            <button class="order-button" onclick="openPopup()">ORDER NOW</button>
+        </div>
+        <!-- GLB asset container -->
+        <div class="model-container">
+            <model-viewer src="https://portal-boh-2024.sirv.com/Spins/Bones_Coffee/Army_Of_Dark_v002.glb" alt="Beltane GLB" auto-rotate camera-controls></model-viewer>
+        </div>
+    </div>
+
+    <script>
+    function openPopup() {
+        var width = 1280;
+        var height = 800;
+        var left = (screen.width / 2) - (width / 2);
+        var top = (screen.height / 2) - (height / 2);
+        window.open('https://www.bonescoffee.com/collections/block-of-horror?srsltid=AfmBOorjnmBv96IYwg1ZMlykdjYMnT9Xdn1jtxMVKx1hlZtCbpI12gGA', '_blank', 'toolbar=yes, location=no, directories=yes, status=no, menubar=yes, scrollbars=yes, resizable=yes, copyhistory=no, width=' + width + ', height=' + height + ', top=' + top + ', left=' + left);
+    }
+    </script>
+</body>
+</html>
